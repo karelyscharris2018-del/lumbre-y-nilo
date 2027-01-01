@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# El juego y su icono no se suben: el repositorio es público. Ver LEEME.md
+game/
+build/icon.png

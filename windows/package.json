@@ -1,0 +1,60 @@
+{
+  "name": "lumbre-y-nilo",
+  "productName": "Lumbre y Nilo",
+  "version": "8.0.0",
+  "description": "Lumbre y Nilo para Windows, con controles desde el celular",
+  "author": "Neurokids",
+  "private": true,
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/pads.test.js",
+    "dist": "node scripts/construir.js"
+  },
+  "build": {
+    "appId": "com.neurokids.lumbreynilo",
+    "productName": "Lumbre y Nilo",
+    "files": [
+      "app/**",
+      "game/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "shortcutName": "Lumbre y Nilo",
+      "include": "build/installer.nsh",
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "language": "3082",
+      "runAfterFinish": true,
+      "artifactName": "Instalar-Lumbre-y-Nilo-${version}-Windows.${ext}",
+      "differentialPackage": false
+    },
+    "publish": null,
+    "compression": "maximum",
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en-US"
+    ]
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}
